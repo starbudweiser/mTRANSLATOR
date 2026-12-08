@@ -59,4 +59,8 @@ let translations: [String: [String]] = [
     "réponse invalide": ["invalid response", "risposta non valida", "respuesta no válida"],
     "réponse Gemini illisible": ["unreadable Gemini response", "risposta Gemini illeggibile", "respuesta de Gemini ilegible"],
     "réponse Gemini incomplète": ["incomplete Gemini response", "risposta Gemini incompleta", "respuesta de Gemini incompleta"],
+    "clé DeepL refusée": ["DeepL key rejected", "chiave DeepL rifiutata", "clave de DeepL rechazada"],
+    "quota DeepL du mois épuisé": ["DeepL monthly quota used up", "quota mensile DeepL esaurita", "cuota mensual de DeepL agotada"],
+    "trop de requêtes DeepL, réessayer plus tard": ["too many DeepL requests, try again later", "troppe richieste DeepL, riprova più tardi", "demasiadas solicitudes a DeepL, inténtalo más tarde"],
+    "réponse DeepL incomplète": ["incomplete DeepL response", "risposta DeepL incompleta", "respuesta de DeepL incompleta"],
 ]

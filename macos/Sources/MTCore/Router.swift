@@ -103,7 +103,7 @@ public final class Router: @unchecked Sendable {
 
     func post(_ req: HTTPRequest) -> HTTPResponse {
         let path = req.path
-        let guarded = ["/api/xtcore", "/api/pick-file", "/api/save-text", "/api/translate/batch", "/api/translate/models"]
+        let guarded = ["/api/xtcore", "/api/pick-file", "/api/save-text", "/api/translate/batch", "/api/translate/models", "/api/translate/usage"]
         guard guarded.contains(path) else { return Router.error("Route inconnue", 404) }
         // En-tête personnalisé : bloque les requêtes envoyées par d'autres sites (pré-vérification CORS).
         guard req.headers["x-mtranslator"] == "1" else { return Router.error(L("En-tête X-mTRANSLATOR requis"), 403) }
@@ -126,6 +126,9 @@ public final class Router: @unchecked Sendable {
             case "/api/translate/models":
                 let key = (payload["apiKey"] as? String) ?? ""
                 return Router.json(["models": try Engines.geminiModels(key)])
+            case "/api/translate/usage":
+                let u = try Engines.deeplUsage(pyStrip((payload["apiKey"] as? String) ?? ""))
+                return Router.json(["count": u.count, "limit": u.limit])
             default:
                 return Router.json(Router.translateItems(payload))
             }
@@ -153,7 +156,8 @@ public final class Router: @unchecked Sendable {
 
     // MARK: Traduction automatique
 
-    /// Gemini si choisi (avec clé), sinon Google gratuit. Un texte non traduit revient inchangé ; les échecs Gemini sont repris par Google.
+    /// Gemini ou DeepL si choisi (avec clé), sinon Google gratuit. Un texte non traduit revient inchangé ; les échecs
+    /// de Gemini ou de DeepL (quota épuisé, balises abîmées…) sont repris par Google.
     public static func translateItems(_ payload: [String: Any]) -> [String: Any] {
         let items = (payload["items"] as? [[String: Any]]) ?? []
         let texts = items.map { pyStr($0["text"] ?? "") }
@@ -170,6 +174,13 @@ public final class Router: @unchecked Sendable {
             out = res
             warning = warn ?? NSNull()
             engine = "Gemini (\(model))"
+            if out.contains(where: { $0 == nil }) { engine += " " + L("+ Google pour le reste") }
+        } else if (payload["engine"] as? String) == "deepl" && !key.isEmpty {
+            let game = ((payload["gameContext"] as? String).flatMap { $0.isEmpty ? nil : $0 }) ?? "Skyrim"
+            let (res, warn) = Engines.deeplBatch(texts, key: key, tl: lang, glossary: glossary, game: game)
+            out = res
+            warning = warn ?? NSNull()
+            engine = "DeepL"
             if out.contains(where: { $0 == nil }) { engine += " " + L("+ Google pour le reste") }
         }
         let missing = out.indices.filter { out[$0] == nil }

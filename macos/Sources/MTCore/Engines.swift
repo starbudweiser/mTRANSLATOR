@@ -2,6 +2,7 @@
 //
 // - Google Traduction gratuit (point d'accès « gtx »), plusieurs textes par requête.
 // - Gemini (clé API Google AI Studio), consignes adaptées aux jeux Bethesda.
+// - DeepL (clé API, glossaire des noms officiels) : voir DeepL.swift.
 // Les balises Bethesda (<Alias=…>, <font …>, %d, [pagebreak], sauts de ligne…) ne partent jamais chez Google :
 // seul le texte entre elles est traduit, puis le texte est recomposé.
 
@@ -26,6 +27,9 @@ public enum NetError: Error, CustomStringConvertible {
     }
 }
 
+/// En-tête interne qui impose la méthode HTTP (DELETE…) ; retiré avant l'envoi.
+public let httpMethodHeader = "X-mTRANSLATOR-Method"
+
 /// Envoi d'une requête : renvoie l'état et le corps, ou lève NetError.other (réseau). Les états ≥ 400 sont rendus tels quels.
 public protocol Transport: Sendable {
     func send(url: String, body: Data?, headers: [String: String], timeout: TimeInterval) throws -> HTTPResult
@@ -36,9 +40,9 @@ public struct URLSessionTransport: Transport {
     public func send(url: String, body: Data?, headers: [String: String], timeout: TimeInterval) throws -> HTTPResult {
         guard let u = URL(string: url) else { throw NetError.other("URL invalide") }
         var req = URLRequest(url: u, timeoutInterval: timeout)
-        req.httpMethod = body == nil ? "GET" : "POST"
+        req.httpMethod = headers[httpMethodHeader] ?? (body == nil ? "GET" : "POST")
         req.httpBody = body
-        for (k, v) in headers { req.setValue(v, forHTTPHeaderField: k) }
+        for (k, v) in headers where k != httpMethodHeader { req.setValue(v, forHTTPHeaderField: k) }
         let sem = DispatchSemaphore(value: 0)
         nonisolated(unsafe) var result: Result<HTTPResult, Error> = .failure(NetError.other(L("aucune réponse")))
         let task = URLSession.shared.dataTask(with: req) { data, resp, err in
