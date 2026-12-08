@@ -14,19 +14,24 @@ mTRANSLATOR — Translation suite for Bethesda mods (Skyrim SE, Fallout 4, Starf
 
 🍏 **Native Mac app written in Swift, signed and notarized by Apple.**
 
-mTRANSLATOR opens Bethesda plugins (.esp, .esm, .esl) and string tables, and lets you translate them with xTranslator-compatible SST dictionaries, a self-learning local memory and optional machine translation (Google Translate or Gemini), while protecting game tags. It is inspired by the reference Windows tool xTranslator (by McGuffin) and rebuilt for the Mac.
+mTRANSLATOR opens Bethesda plugins (.esp, .esm, .esl) and string tables, and lets you translate them with xTranslator-compatible SST dictionaries, a self-learning local memory and optional machine translation (Google Translate, DeepL or Gemini), while protecting game tags. It is inspired by the reference Windows tool xTranslator (by McGuffin) and rebuilt for the Mac.
 
 ## Features
 
 - Native reading and writing of **.esp / .esm / .esl** plugins and **.strings / .dlstrings / .ilstrings** tables, plus MCM `.txt` files.
 - **SST dictionaries** (xTranslator format): exact matches applied instantly, close matches suggested for review.
 - **Self-learning local memory**: every validated line is remembered and reused first in your next mods.
-- **Machine translation**: free Google Translate, or Gemini with your own key; tags such as `<Alias=…>`, `[pagebreak]` and Papyrus variables are protected.
+- **Machine translation**: free Google Translate, or DeepL or Gemini with your own key; tags such as `<Alias=…>`, `[pagebreak]` and Papyrus variables are protected.
 - **Batch processing**: translate several plugins at once with the dictionaries, AI for the rest.
 - Find & replace (with regex), statistics and report, diff between two versions of a mod.
 - Exports: translated plugin (with timestamped backup), SST, xTranslator XML, CSV, TXT, JSON.
 - Interface language independent from the translation language (FR, EN, IT, ES).
 - Interface in **English, French, Italian and Spanish** (follows your Mac's language; can be changed in the app).
+
+### What's new in 2.0.2
+
+- New machine translation engine: DeepL, with your own API key (the free plan covers 500,000 characters a month). For French, the game's official names are sent to DeepL as a glossary, so DeepL fits them into the sentence grammatically.
+- When the DeepL quota runs out, Google Translate takes the remaining texts.
 
 ### What's new in 1.4.0
 
@@ -46,7 +51,7 @@ mTRANSLATOR opens Bethesda plugins (.esp, .esm, .esl) and string tables, and let
 
 ### Privacy
 
-Plugins and dictionaries stay on your Mac. Only the texts you send to machine translation leave it (to Google). The Gemini key is kept on this Mac.
+Plugins and dictionaries stay on your Mac. Only the texts you send to machine translation leave it (to Google, DeepL or Gemini). DeepL and Gemini keys are kept on this Mac.
 
 ## Install
 
@@ -99,8 +104,8 @@ Use the official ones extracted from the game with xTranslator, or build your ow
 **Can I load my xTranslator dictionaries folder (`UserDictionaries`)?**  
 Yes: in the editor, click the folder icon in the **Suggestions** panel and choose the folder (for example `…/UserDictionaries/SkyrimSE`). Its `.sst` files are read directly (exact and close matches, official names for automatic translation). Do **not** use *Dictionaries → Local base → Scan a folder* on it: that button reads `.sst` files as XML text, while xTranslator's `.sst` files are binary, and it would fill the local base with unreadable entries. Use it only for text-based dictionaries (`.txt`, `.csv`, `.json`, XML `.sst`).
 
-**Is a Gemini key required?**  
-No. Without a key, free Google Translate is used. The Gemini key (free at aistudio.google.com) gives better results for dialogues and books.
+**Do I need a DeepL or Gemini key?**  
+No. Without a key, free Google Translate is used. DeepL (free key at deepl.com/pro-api) writes more natural sentences and handles the official names best. Gemini (free key at aistudio.google.com) suits long dialogues and books.
 
 ## License
 
@@ -118,19 +123,24 @@ Released under the **MIT License**: free to use, modify and share. Part of the *
 
 ### À quoi ça sert
 
-mTRANSLATOR ouvre les plugins Bethesda (.esp, .esm, .esl) et les tables de chaînes, et permet de les traduire avec des dictionnaires SST compatibles xTranslator, une mémoire locale qui apprend toute seule et une traduction automatique facultative (Google Traduction ou Gemini), en protégeant les balises du jeu. Il s'inspire de l'outil Windows de référence xTranslator (de McGuffin), reconstruit pour le Mac.
+mTRANSLATOR ouvre les plugins Bethesda (.esp, .esm, .esl) et les tables de chaînes, et permet de les traduire avec des dictionnaires SST compatibles xTranslator, une mémoire locale qui apprend toute seule et une traduction automatique facultative (Google Traduction, DeepL ou Gemini), en protégeant les balises du jeu. Il s'inspire de l'outil Windows de référence xTranslator (de McGuffin), reconstruit pour le Mac.
 
 ### Fonctions
 
 - Lecture et écriture natives des plugins **.esp / .esm / .esl** et des tables **.strings / .dlstrings / .ilstrings**, ainsi que des fichiers `.txt` de MCM.
 - **Dictionnaires SST** (format xTranslator) : correspondances exactes appliquées instantanément, correspondances proches proposées à la relecture.
 - **Mémoire locale qui apprend** : chaque ligne validée est retenue et réutilisée en priorité sur vos mods suivants.
-- **Traduction automatique** : Google Traduction gratuit, ou Gemini avec votre clé ; les balises `<Alias=…>`, `[pagebreak]` et variables Papyrus sont protégées.
+- **Traduction automatique** : Google Traduction gratuit, ou DeepL ou Gemini avec votre clé ; les balises `<Alias=…>`, `[pagebreak]` et variables Papyrus sont protégées.
 - **Traitement par lots** : traduisez plusieurs plugins d'un coup avec les dictionnaires, l'IA pour le reste.
 - Rechercher/remplacer (avec regex), statistiques et rapport, comparaison entre deux versions d'un mod.
 - Exports : plugin traduit (avec sauvegarde horodatée), SST, XML xTranslator, CSV, TXT, JSON.
 - Langue de l'interface indépendante de la langue de traduction (FR, EN, IT, ES).
 - Interface en **français, anglais, italien et espagnol** (suit la langue du Mac ; modifiable dans l'appli).
+
+### Nouveautés de la 2.0.2
+
+- Nouveau moteur de traduction automatique : DeepL, avec votre clé API (500 000 caractères par mois avec l'offre gratuite). En français, les noms officiels du jeu partent chez DeepL dans un glossaire, ce qui lui permet de les accorder dans la phrase (« de Blancherive »).
+- Quand le quota DeepL est épuisé, Google Traduction prend les textes restants.
 
 ### Nouveautés de la 1.4.0
 
@@ -177,12 +187,12 @@ Utilisez les dictionnaires officiels extraits du jeu avec xTranslator, ou créez
 **Puis-je charger mon dossier de dictionnaires xTranslator (`UserDictionaries`) ?**  
 Oui : dans l'éditeur, cliquez sur l'icône dossier du panneau **Suggestions** et choisissez le dossier (par exemple `…/UserDictionaries/SkyrimSE`). Ses fichiers `.sst` sont lus directement (correspondances exactes et proches, noms officiels pour la traduction automatique). N'utilisez **pas** *Dictionnaires → Base locale → Scanner un dossier* dessus : ce bouton lit les `.sst` comme du texte XML, alors que les `.sst` de xTranslator sont binaires, et il remplirait la base locale d'entrées illisibles. Il ne sert que pour des dictionnaires en texte (`.txt`, `.csv`, `.json`, `.sst` XML).
 
-**Faut-il une clé Gemini ?**  
-Non. Sans clé, Google Traduction gratuit est utilisé. La clé Gemini (gratuite sur aistudio.google.com) donne de meilleurs résultats pour les dialogues et les livres.
+**Faut-il une clé DeepL ou Gemini ?**  
+Non. Sans clé, Google Traduction gratuit est utilisé. DeepL (clé gratuite sur deepl.com/pro-api) écrit des phrases plus naturelles et accorde le mieux les noms officiels. Gemini (clé gratuite sur aistudio.google.com) convient aux longs dialogues et aux livres.
 
 ### Confidentialité
 
-Les plugins et dictionnaires restent sur votre Mac. Seuls les textes envoyés à la traduction automatique en sortent (vers Google). La clé Gemini reste sur ce Mac.
+Les plugins et dictionnaires restent sur votre Mac. Seuls les textes envoyés à la traduction automatique en sortent (vers Google, DeepL ou Gemini). Les clés DeepL et Gemini restent sur ce Mac.
 
 ### Compiler depuis les sources
 

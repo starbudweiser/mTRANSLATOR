@@ -2,6 +2,18 @@
 
 Notes de version / release notes (EN + FR). Translations in IT and ES: see the Nexus Mods page.
 
+## 2.0.2
+
+**English**
+
+- New machine translation engine: DeepL, with your own API key (the free plan covers 500,000 characters a month). For French, the game's official names (Whiterun → Blancherive, Riften → Faillaise…) are sent to DeepL as a glossary, so DeepL fits them into the sentence grammatically.
+- When the DeepL quota runs out, Google Translate takes the remaining texts. The Check button shows how many characters you have used this month.
+
+**Français**
+
+- Nouveau moteur de traduction automatique : DeepL, avec votre clé API (500 000 caractères par mois avec l'offre gratuite). En français, les noms officiels du jeu (Blancherive, Faillaise…) partent chez DeepL dans un glossaire, ce qui lui permet de les accorder dans la phrase (« de Blancherive »).
+- Quand le quota DeepL est épuisé, Google Traduction prend les textes restants. Le bouton Vérifier affiche les caractères utilisés ce mois-ci.
+
 ## 2.0.0
 
 **English**
