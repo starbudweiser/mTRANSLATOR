@@ -1,4 +1,4 @@
-# Annonce Discord mTRANSLATOR 2.0.2 (brouillon, non publiée)
+# Annonce Discord mTRANSLATOR 2.0.2 (postée le 24/12/2026 vers 1 h 30 : EN dans #announcements, message 1585453574752567389, relayée par Publier ; FR, ES, IT en posts des forums aide-fr 1585453694156275742, ayuda-es 1585453790566555920, aiuto-it 1585453891405873154, étiquette Toolkit)
 
 Serveur « Skyrim Mac Toolkit ». EN dans `#announcements` (puis Publier), FR en post du forum `aide-fr`, ES dans `ayuda-es`, IT dans `aiuto-it`, étiquette mTRANSLATOR si elle existe. Version publiée le 08/12/2026, jamais annoncée.
 
