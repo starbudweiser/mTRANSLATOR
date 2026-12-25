@@ -39,7 +39,8 @@ import { DictionaryModal } from './components/DictionaryModal';
 import { AiBatchTranslateModal } from './components/AiBatchTranslateModal';
 import { FindReplaceModal, ReplaceOptions, isReplaceable } from './components/FindReplaceModal';
 import { StatsModal } from './components/StatsModal';
-import { DiffModal } from './components/DiffModal';
+import { DiffModal, type ComparedPlugin } from './components/DiffModal';
+import { recordsFromExtract, recordsFromTxt } from './utils/xtRecords';
 import { BatchTranslateModal, BatchRow } from './components/BatchTranslateModal';
 import { SavePluginModal } from './components/SavePluginModal';
 import { CodexWelcomeScreen } from './components/CodexWelcomeScreen';
@@ -907,10 +908,18 @@ export default function App() {
     setCanUndoReplace(false);
   };
 
-  // Fusion de nouvelles lignes depuis le Diff
-  const handleMergeNewRecords = (newRecords: ModRecord[]) => {
-    setRecords((prev) => [...prev, ...newRecords]);
-    showToast(L("{length} nouvelles chaînes injectées depuis la révision.", { length: newRecords.length }));
+  // Fusion depuis le comparateur ; `opened` : le projet passe à la nouvelle version lue par xtcore
+  const handleMergeDiff = (merged: ModRecord[], opened?: ComparedPlugin) => {
+    setRecords(merged);
+    replaceUndoRef.current = null;
+    setCanUndoReplace(false);
+    if (opened) {
+      const fileName = opened.path.split('/').pop() || opened.path;
+      setPluginPath(opened.path);
+      setTxtDoc(opened.txtDoc);
+      setMeta((prev) => ({ ...prev, fileName, ...(opened.game ? { game: GAME_NAMES[opened.game] } : {}) }));
+      setSelectedId((merged.find((r) => !r.locked) ?? merged[0])?.id ?? null);
+    }
   };
 
   // Traitement et chargement unifié d'un fichier mod ou traduction
@@ -962,20 +971,7 @@ export default function App() {
     setLoadingProgress({ percent: 20, message: L("Extraction de {fileName} (xtcore)…", { fileName }) });
     try {
       const res = await xt.extract(path);
-      const recs: ModRecord[] = res.strings.map((s) => ({
-        id: `xt-${s.id}`,
-        xtId: s.id,
-        formId: s.form_id.toString(16).toUpperCase().padStart(8, '0'),
-        edid: s.edid,
-        recordType: s.rec,
-        field: s.field,
-        source: s.text,
-        target: '',
-        status: 'untranslated',
-        modified: false,
-        validated: false,
-        ...(s.vmad ? { locked: true, notes: L("Script {script} · propriété {prop}", { script: s.vmad.script, prop: s.vmad.prop }) } : {}),
-      }));
+      const recs = recordsFromExtract(res);
       // Traductions d'un lot : exactes validées, automatiques et approchantes à revoir
       const byId = new Map((preset ?? []).map((r) => [r.id, r]));
       for (const rec of recs) {
@@ -1016,20 +1012,7 @@ export default function App() {
     setLoadingProgress({ percent: 20, message: L("Lecture de {fileName} (xtcore)…", { fileName }) });
     try {
       const res = await xt.txt(path);
-      const recType = res.kind.toUpperCase();
-      const recs: ModRecord[] = res.strings.map((s) => ({
-        id: `xt-${s.id}`,
-        xtId: s.id,
-        formId: (s.line + 1).toString().padStart(5, '0'),
-        edid: s.key,
-        recordType: recType,
-        field: res.kind,
-        source: s.text,
-        target: '',
-        status: 'untranslated',
-        modified: false,
-        validated: false,
-      }));
+      const recs = recordsFromTxt(res);
       if (recs.length === 0) {
         showToast(L("Aucune chaîne traduisible trouvée dans ce fichier."));
         return;
@@ -1415,7 +1398,11 @@ export default function App() {
         isOpen={isDiffModalOpen}
         onClose={() => setIsDiffModalOpen(false)}
         currentRecords={records}
-        onMergeNewRecords={handleMergeNewRecords}
+        fileName={meta.fileName}
+        game={meta.game}
+        xtPath={xtReady ? pluginPath : null}
+        xtTxt={Boolean(txtDoc)}
+        onMerge={handleMergeDiff}
       />
 
       <BatchTranslateModal

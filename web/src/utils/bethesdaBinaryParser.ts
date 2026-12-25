@@ -689,7 +689,39 @@ function parseTextTable(text: string, fileName: string, game: GameEngine): Parse
 /**
  * Parser de fichier CSV
  */
+/** Lignes et colonnes d'un CSV entre guillemets (retours à la ligne compris). */
+function splitCsv(text: string): string[][] {
+  const rows: string[][] = [[]];
+  for (const m of text.matchAll(/("(?:[^"]|"")*"|[^",\r\n]*)(,|\r?\n|$)/g)) {
+    const cell = m[1].startsWith('"') ? m[1].slice(1, -1).replace(/""/g, '"') : m[1];
+    rows[rows.length - 1].push(cell);
+    if (m[2] === '') break;
+    if (m[2] !== ',') rows.push([]);
+  }
+  return rows.filter((r) => r.length > 1);
+}
+
+/** Relit l'export CSV de mTRANSLATOR : une traduction vide reste vide. */
+function parseOwnCsv(text: string): ModRecord[] {
+  return splitCsv(text)
+    .slice(1)
+    .map(([formId, edid, recordType, status, source, target = ''], i) => ({
+      id: `csv-${i + 1}`,
+      formId,
+      edid,
+      recordType,
+      source,
+      target,
+      status: (target ? status : 'untranslated') as ModRecord['status'],
+      modified: false,
+      validated: Boolean(target) && (status === 'translated' || status === 'identical'),
+    }));
+}
+
 function parseCsv(text: string, fileName: string, game: GameEngine): ParseResult {
+  if (text.startsWith('FormID,EditorID,Type,Statut,')) {
+    return { records: parseOwnCsv(text), meta: { fileName, fileType: 'CSV', game, encoding: 'UTF-8', version: '1.0' } };
+  }
   const lines = text.split(/\r?\n/).filter(Boolean);
   const records: ModRecord[] = [];
 

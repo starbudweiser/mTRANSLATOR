@@ -69,6 +69,20 @@ Clicking **Start translation** sends the texts to the chosen service. The game's
 
 **Find and replace** (Translation menu) supports case, whole word and regular expressions, and the last replacement can be undone. **Tools > Statistics** shows progress and a TXT report.
 
+## Compare two versions
+
+When the author updates the mod, open the old version with your translations, then **Tools > Compare versions**.
+
+1. **Plugin or SST…** picks the new version of the plugin (or MCM text), or an SST dictionary. **Export file…** reads a JSON, CSV, XML, TXT or XML-format SST file.
+2. Lines are matched by identifier (type, field, FormID, or the `$` key of MCM texts). The window counts added, changed, removed and identical lines.
+3. **Merge** applies the result.
+
+- With a new plugin version, the project moves to that file and your translations follow. A line whose original changed keeps its translation, marked for review (orange). Translations of removed lines do not follow: export them first.
+- With an export, only the translations are taken into the open plugin. No line is removed.
+- A validated translation is replaced only if you tick the box.
+
+![Comparison](img/diff-en.png)
+
 ## Save and export
 
 - ⌘S writes the translated plugin where you choose. If you overwrite a file, the old version is kept as `.bak`.

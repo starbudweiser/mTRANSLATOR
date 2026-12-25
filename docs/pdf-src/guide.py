@@ -82,6 +82,14 @@ d.add(title(("Relire", "Review"), ("Remplacer et compter", "Replace and count"))
       text("La recherche accepte la casse, le mot entier et les expressions régulières. Le dernier remplacement s'annule.",
            "Search supports case, whole word and regular expressions. The last replacement can be undone."),
       ("Relire", "Review"))
+d.add(title(("Versions", "Versions"), ("Comparer deux versions", "Compare two versions")) +
+      shot("diff", ("La comparaison avec la nouvelle version d'un plugin.", "Comparing with a new version of a plugin."), width="94mm") +
+      steps([("Ouvrez l'ancienne version avec vos traductions, puis <b>Outils > Comparer les versions</b>.", "Open the old version with your translations, then <b>Tools > Compare versions</b>."),
+             ("Choisissez la nouvelle version avec <b>Plugin ou SST…</b>, ou un fichier JSON, CSV, XML ou TXT avec <b>Export…</b>.", "Pick the new version with <b>Plugin or SST…</b>, or a JSON, CSV, XML or TXT file with <b>Export file…</b>."),
+             ("Lisez les lignes ajoutées, modifiées et supprimées, puis cliquez sur <b>Fusionner</b>.", "Review the added, changed and removed lines, then click <b>Merge</b>.")]) +
+      note(("Avec une nouvelle version, le projet passe sur ce fichier : vos traductions suivent, et celles dont l'original a changé sont à relire. Exportez d'abord celles des lignes supprimées. Avec un export, seules les traductions sont reprises. Une traduction validée n'est remplacée que si vous cochez la case.",
+            "With a new version, the project moves to that file: your translations follow, and those whose original changed need a review. Export those of removed lines first. With an export, only translations are taken. A validated translation is replaced only if you tick the box.")),
+      ("Relire", "Review"))
 d.add(title(("Enregistrer", "Save"), ("Enregistrer et exporter", "Save and export")) +
       bullets([("<kbd>⌘S</kbd> ou <b>Enregistrer</b> écrit le plugin traduit à l'emplacement choisi. Si vous écrasez un fichier, l'ancienne version est gardée en .bak.", "<kbd>⌘S</kbd> or <b>Save</b> writes the translated plugin where you choose. If you overwrite a file, the old version is kept as .bak."),
                ("Menu <b>Fichier > Exporter</b> : dictionnaire SST, texte MCM, CSV, JSON ou plugin traduit.", "<b>File > Export</b> menu: SST dictionary, MCM text, CSV, JSON or translated plugin."),

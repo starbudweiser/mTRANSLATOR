@@ -23,7 +23,8 @@ mTRANSLATOR opens Bethesda plugins (.esp, .esm, .esl) and string tables, and let
 - **Self-learning local memory**: every validated line is remembered and reused first in your next mods.
 - **Machine translation**: free Google Translate, or DeepL or Gemini with your own key; tags such as `<Alias=…>`, `[pagebreak]` and Papyrus variables are protected.
 - **Batch processing**: translate several plugins at once with the dictionaries, AI for the rest.
-- Find & replace (with regex), statistics and report, diff between two versions of a mod.
+- Find & replace (with regex), statistics and report.
+- Version comparison: compare the open file with a newer version of the plugin or with an export (SST, XML, JSON, CSV, TXT), see added, changed and removed strings, then merge. A validated translation is replaced only if you tick the box.
 - Exports: translated plugin (with timestamped backup), SST, xTranslator XML, CSV, TXT, JSON.
 - Interface language independent from the translation language (FR, EN, IT, ES).
 - Interface in **English, French, Italian and Spanish** (follows your Mac's language; can be changed in the app).
@@ -132,7 +133,8 @@ mTRANSLATOR ouvre les plugins Bethesda (.esp, .esm, .esl) et les tables de chaî
 - **Mémoire locale qui apprend** : chaque ligne validée est retenue et réutilisée en priorité sur vos mods suivants.
 - **Traduction automatique** : Google Traduction gratuit, ou DeepL ou Gemini avec votre clé ; les balises `<Alias=…>`, `[pagebreak]` et variables Papyrus sont protégées.
 - **Traitement par lots** : traduisez plusieurs plugins d'un coup avec les dictionnaires, l'IA pour le reste.
-- Rechercher/remplacer (avec regex), statistiques et rapport, comparaison entre deux versions d'un mod.
+- Rechercher/remplacer (avec regex), statistiques et rapport.
+- Comparaison de versions : le fichier ouvert face à une version plus récente du plugin ou à un export (SST, XML, JSON, CSV, TXT). Les chaînes ajoutées, modifiées et supprimées s'affichent, puis se fusionnent. Une traduction validée n'est remplacée que si vous cochez la case.
 - Exports : plugin traduit (avec sauvegarde horodatée), SST, XML xTranslator, CSV, TXT, JSON.
 - Langue de l'interface indépendante de la langue de traduction (FR, EN, IT, ES).
 - Interface en **français, anglais, italien et espagnol** (suit la langue du Mac ; modifiable dans l'appli).

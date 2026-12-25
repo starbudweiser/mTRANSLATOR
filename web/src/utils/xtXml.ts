@@ -37,7 +37,7 @@ function unesc(s: string): string {
 }
 
 /** FormID sans l'octet de chargement : « 0012E4 ». */
-function shortId(formId: string): string {
+export function shortId(formId: string): string {
   const hex = formId.replace(/^0x/i, '').toUpperCase();
   return /^[0-9A-F]{1,8}$/.test(hex) ? hex.padStart(8, '0').slice(2) : hex;
 }

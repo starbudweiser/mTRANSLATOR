@@ -42,6 +42,15 @@ export interface XtExtract {
   strings: XtString[];
 }
 
+export interface XtSstItem {
+  form_id: number;
+  rec: string;
+  field: string;
+  params: number;
+  source: string;
+  dest: string;
+}
+
 export interface XtTranslate {
   strings: number;
   exact: number;
@@ -150,6 +159,7 @@ export const xt = {
     ),
   sstExport: (plugin: string, out: string, rows: Array<{ id: number; dest: string; source?: string; incomplete?: boolean }>) =>
     xtcore<{ entries: number; written: string; backup: string | null }>(['sst-export', plugin, '--out', out], JSON.stringify(rows)),
+  sstRead: (file: string) => xtcore<{ items: XtSstItem[] }>(['sst', file, '--full']),
   txt: (file: string, lang = 'french') => xtcore<XtTxt>(['txt', file, ...opt('lang', lang)]),
   txtTranslate: (file: string, dict: string) =>
     xtcore<{ strings: number; results: XtTranslate['results'] }>(['txt-translate', file, '--dict', dict]),

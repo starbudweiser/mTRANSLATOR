@@ -69,6 +69,20 @@ Cliquer sur **Lancer la traduction** envoie les textes au service choisi. Les no
 
 **Rechercher et remplacer** (menu Traduction) accepte la casse, le mot entier et les expressions régulières, et le dernier remplacement s'annule. **Outils > Statistiques** donne l'avancement et un rapport TXT.
 
+## Comparer deux versions
+
+Quand l'auteur met son mod à jour, ouvrez l'ancienne version avec vos traductions, puis **Outils > Comparer les versions**.
+
+1. **Plugin ou SST…** choisit la nouvelle version du plugin (ou du texte MCM), ou un dictionnaire SST. **Export…** lit un fichier JSON, CSV, XML, TXT ou SST au format XML.
+2. Les lignes sont rapprochées par leur identifiant (type, champ, FormID, ou clé `$` des textes MCM). La fenêtre compte les lignes ajoutées, modifiées, supprimées et identiques.
+3. **Fusionner** applique le résultat.
+
+- Avec une nouvelle version du plugin, le projet passe sur ce fichier et vos traductions suivent. Une ligne dont l'original a changé garde sa traduction, à relire (orange). Les traductions des lignes supprimées ne suivent pas : exportez-les avant.
+- Avec un export, seules les traductions sont reprises dans le plugin ouvert. Aucune ligne n'est retirée.
+- Une traduction validée n'est remplacée que si vous cochez la case prévue.
+
+![Comparaison](img/diff-fr.png)
+
 ## Enregistrer et exporter
 
 - ⌘S écrit le plugin traduit à l'emplacement choisi. Si vous écrasez un fichier, l'ancienne version est gardée en `.bak`.
